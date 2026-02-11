@@ -27,7 +27,8 @@ html {
 
 body {
     font-family: var(--font-main);
-    background-color: var(--color-bg);
+    background-color: #FAFAFA;
+    /* Minimal off-white */
     color: var(--color-text);
     overflow-x: hidden;
     min-height: 100vh;
@@ -62,13 +63,12 @@ body {
 }
 
 /* Ring Sizes - Large scale to span viewport */
-/* Ring Sizes - Large scale to span viewport */
-/* Ring Sizes - Large scale to span viewport */
 .ring-1 {
     width: 65vh;
     height: 65vh;
     animation: orbitRotate 120s linear infinite;
     z-index: 10;
+    border-color: rgba(0, 0, 0, 0.06);
 }
 
 .ring-2 {
@@ -76,7 +76,10 @@ body {
     height: 95vh;
     animation: orbitRotateRev 160s linear infinite;
     z-index: 5;
-    border-color: rgba(0, 0, 0, 0.03);
+    border: 1px dashed rgba(0, 0, 0, 0.04);
+    border-left-color: transparent;
+    border-right-color: transparent;
+    /* Create dashed arcs */
 }
 
 .ring-3 {
@@ -84,7 +87,10 @@ body {
     height: 135vh;
     animation: orbitRotate 240s linear infinite;
     z-index: 1;
-    border-color: rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    /* Create solid arcs */
 }
 
 .ring-4 {
@@ -92,6 +98,8 @@ body {
     height: 180vh;
     animation: orbitRotateRev 320s linear infinite;
     z-index: 0;
+    border: 1px dotted rgba(0, 0, 0, 0.04);
+    /* Full dotted circle */
 }
 
 /* Planet/Icon Wrapper - Positioned on the ring */
@@ -139,53 +147,31 @@ body {
     stroke-width: 1.5px;
 }
 
-/* Brand Colors - Restored */
-.icon-angular {
-    color: #DD0031;
-    background: #FFF5F7;
-    border-color: rgba(221, 0, 49, 0.15);
-}
-
-.icon-react {
-    color: #00B4D8;
-    background: #E6FAFD;
-    border-color: rgba(0, 180, 216, 0.15);
-}
-
-.icon-node {
-    color: #339933;
-    background: #F2FBF2;
-    border-color: rgba(51, 153, 51, 0.15);
-}
-
-.icon-code {
-    color: #333333;
-    background: #F8F9FA;
-    border-color: rgba(51, 51, 51, 0.1);
-}
-
-.icon-mobile {
-    color: #7356BF;
-    background: #F6F4FF;
-    border-color: rgba(115, 86, 191, 0.15);
-}
-
-.icon-web {
-    color: #009688;
-    background: #E0F2F1;
-    border-color: rgba(0, 150, 136, 0.15);
-}
-
-.icon-ui {
-    color: #FF9800;
-    background: #FFF3E0;
-    border-color: rgba(255, 152, 0, 0.15);
-}
-
+/* Brand Colors - Overridden for Minimal Grey Theme */
+.icon-angular,
+.icon-react,
+.icon-node,
+.icon-code,
+.icon-mobile,
+.icon-web,
+.icon-ui,
 .icon-cloud {
-    color: #3F51B5;
-    background: #E8EAF6;
-    border-color: rgba(63, 81, 181, 0.15);
+    color: #A0A0A0;
+    /* Neutral Grey */
+    background: #FFFFFF;
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+.icon-angular:hover,
+.icon-react:hover,
+.icon-node:hover,
+.icon-code:hover,
+.icon-mobile:hover,
+.icon-web:hover,
+.icon-ui:hover,
+.icon-cloud:hover {
+    color: #333333;
+    border-color: rgba(0, 0, 0, 0.2);
 }
 
 /* Reset specific overrides */
@@ -365,10 +351,21 @@ body {
     position: sticky;
     top: 0;
     transition: all 0.3s ease;
-    /* Optional: For ensuring it doesn't blend into content when scrolling */
+    background: transparent;
+    /* Initially transparent */
+    border-bottom: none;
+}
+
+.navbar.nav-scrolled {
     background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.navbar.nav-hidden {
+    transform: translateY(-100%);
 }
 
 .nav-left {
@@ -455,14 +452,31 @@ body {
 .hero-section {
     flex: 1;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    text-align: center;
     width: 100%;
-    padding: 0 20px;
-    margin-top: 80px;
-    /* Slight visual adjustment to center optically */
+    padding: 80px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.hero-split-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 80px;
+    width: 100%;
+    max-width: 1200px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-half {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .profile-container {
@@ -501,28 +515,184 @@ body {
 }
 
 .expert-badge {
-    background-color: #FFF8E6;
-    /* Light Beige */
-    color: #6B5A2B;
-    /* Muted Gold/Brown text */
-    padding: 8px 20px;
+    background: linear-gradient(135deg, #FFF9C4 0%, #FFD700 100%);
+    /* Vibrant Gold Gradient */
+    color: #423000;
+    /* Dark contrast text */
+    padding: 8px 24px;
+    /* Reduced padding */
     border-radius: 100px;
-    font-weight: 500;
-    font-size: 0.9rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    /* Smaller text */
     display: flex;
     align-items: center;
-    gap: 8px;
-    margin-top: -12px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    gap: 10px;
+    margin-top: -20px;
+    /* Less overlap */
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4), 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Slightly reduced glow */
     border: 3px solid #fff;
-    /* White outline to separate from profile */
+    /* Thinner border */
+    height: 44px;
+    /* Reduced height */
+    overflow: hidden;
+    position: relative;
+    z-index: 5;
+    transition: transform 0.3s ease;
+}
+
+.expert-badge:hover {
+    transform: scale(1.02);
+}
+
+.badge-scroll-mask {
+    height: 20px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.badge-scroll-text {
+    display: flex;
+    flex-direction: column;
+    animation: scrollText 9s cubic-bezier(0.83, 0, 0.17, 1) infinite;
+}
+
+.badge-scroll-text span {
+    height: 20px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+@keyframes scrollText {
+
+    0%,
+    25% {
+        transform: translateY(0);
+    }
+
+    33%,
+    58% {
+        transform: translateY(-20px);
+    }
+
+    66%,
+    91% {
+        transform: translateY(-40px);
+    }
+
+    100% {
+        transform: translateY(-60px);
+    }
+}
+
+/* Hero Social Icons */
+.hero-socials {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+    margin-bottom: 8px;
+    justify-content: center;
+}
+
+.hero-socials .hero-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 10;
+}
+
+.hero-socials .hero-icon:hover {
+    transform: translateY(-3px);
+    /* No shadow, just movement and color */
+}
+
+/* Brand Colors on Hover */
+.hero-socials .hero-icon[aria-label="GitHub"]:hover {
+    color: #333;
+}
+
+.hero-socials .hero-icon[aria-label="LinkedIn"]:hover {
+    color: #0077b5;
+}
+
+.hero-socials .hero-icon[aria-label="WhatsApp"]:hover {
+    color: #25D366;
+}
+
+.hero-socials .hero-icon[aria-label="Email"]:hover {
+    color: #EA4335;
+}
+
+.hero-socials .hero-icon[aria-label="Call"]:hover {
+    color: #0F9D58;
+}
+
+.hero-socials svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 1.8px;
+}
+
+/* Tooltip for Social Icons */
+.hero-socials .hero-icon::after {
+    content: attr(aria-label);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+    pointer-events: none;
+    margin-top: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.hero-socials .hero-icon:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
 }
 
 .lightning-icon {
-    font-size: 1rem;
-    /* Using a simple emoji/char for the lightning but styled nicely */
+    font-size: 1.1rem;
     display: inline-block;
-    color: #F5C546;
+    color: #FFD700;
+    /* Brighter gold */
+    animation: pulseIcon 2s infinite;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
+
+@keyframes pulseIcon {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 .framer-icon {
@@ -546,6 +716,7 @@ body {
     line-height: 1.6;
     font-weight: 400;
     max-width: 600px;
+    text-align: center;
 }
 
 /* Simple entry animation */
@@ -1377,7 +1548,18 @@ body {
 
 .about-text-content {
     flex: 1;
-    max-width: 600px;
+}
+
+/* Ensure text in right half is aligned left */
+.hero-half.about-text-content {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.hero-half.about-text-content .about-heading,
+.hero-half.about-text-content .about-intro,
+.hero-half.about-text-content .about-description {
+    text-align: left;
 }
 
 .about-heading {
@@ -1457,4 +1639,51 @@ body {
         max-width: 100%;
         width: 100%;
     }
+
+    /* Hero Split Responsive */
+    .hero-split-container {
+        flex-direction: column;
+        gap: 60px;
+        text-align: center;
+    }
+
+    .hero-half.about-text-content .about-heading,
+    .hero-half.about-text-content .about-intro,
+    .hero-half.about-text-content .about-description {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 16px;
+    }
+
+    .hero-section {
+        padding: 60px 20px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+        letter-spacing: -1px;
+    }
+
+    .hero-description {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    .expert-badge {
+        padding: 6px 16px;
+        height: 40px;
+        font-size: 0.85rem;
+        margin-top: -16px;
+        max-width: 90%;
+    }
+
+    .lightning-icon {
+        font-size: 0.9rem;
+    }
+
+    /* Keep badge scroll height consistent (20px) to match keyframes */
 }

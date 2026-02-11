@@ -3,15 +3,88 @@ document.addEventListener('DOMContentLoaded', () => {
     generateBackgroundDots();
 
     // Optional: Add parallax effect to circles on mouse move
-    const container = document.querySelector('.background-container');
-    if (container) {
-        document.addEventListener('mousemove', (e) => {
-            const x = (window.innerWidth / 2 - e.clientX) / 50;
-            const y = (window.innerHeight / 2 - e.clientY) / 50;
+    // Smooth Parallax for Orbital Rings
+    const rings = [
+        { el: document.querySelector('.ring-1'), factor: 0.04 }, // Inner - moves most
+        { el: document.querySelector('.ring-2'), factor: 0.03 },
+        { el: document.querySelector('.ring-3'), factor: 0.02 },
+        { el: document.querySelector('.ring-4'), factor: 0.01 }  // Outer - moves least
+    ];
 
-            container.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let currentX = 0;
+    let currentY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+    });
+
+    function animateParallax() {
+        // Calculate distance from center
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+
+        // Target offset based on mouse position (Follows mouse)
+        const targetX = (mouseX - centerX);
+        const targetY = (mouseY - centerY);
+
+        // Lerp for smoothness (0.05 is the easing factor)
+        // We track a global 'current' offset and apply factors per ring
+        // Actually, strictly correct lerp targets per ring, but we can simplify:
+        // Use one lerped vector for the 'mouse influence'
+
+        // We'll just define the lerp loop to run constantly
+
+        rings.forEach(ring => {
+            if (ring.el) {
+                // We store current positions on the element or calculate fresh?
+                // Easiest is to just calculate the target based on *current filtered mouse*?
+                // No, standard lerp is: prop += (target - prop) * speed;
+
+                if (!ring.currentX) ring.currentX = 0;
+                if (!ring.currentY) ring.currentY = 0;
+
+                const ringTargetX = targetX * ring.factor;
+                const ringTargetY = targetY * ring.factor;
+
+                ring.currentX += (ringTargetX - ring.currentX) * 0.05;
+                ring.currentY += (ringTargetY - ring.currentY) * 0.05;
+
+                ring.el.style.marginLeft = `${ring.currentX}px`;
+                ring.el.style.marginTop = `${ring.currentY}px`;
+            }
         });
+
+        requestAnimationFrame(animateParallax);
     }
+
+    animateParallax();
+
+    // Navbar Scroll Behavior (Hide Down, Show Up)
+    const navbar = document.querySelector('.navbar');
+    let lastScrollTop = 0;
+
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+
+        // Toggle background on scroll
+        if (scrollTop > 10) {
+            navbar.classList.add('nav-scrolled');
+        } else {
+            navbar.classList.remove('nav-scrolled');
+        }
+
+        if (scrollTop > lastScrollTop && scrollTop > 50) {
+            // Scrolling Down
+            navbar.classList.add('nav-hidden');
+        } else {
+            // Scrolling Up
+            navbar.classList.remove('nav-hidden');
+        }
+        lastScrollTop = scrollTop;
+    });
 });
 
 function initSkillsFilter() {
